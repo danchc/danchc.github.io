@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Pi MCP project config
+/.pi/mcp.json
+
+# Pi agent memory
+.agents/

@@ -1,0 +1,43 @@
+<section id="competenze" class="section skills-section">
+  <svg class="skills-net" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="net-lines">
+      <line x1="180" y1="120" x2="520" y2="220" />
+      <line x1="520" y1="220" x2="860" y2="140" />
+      <line x1="520" y1="220" x2="380" y2="460" />
+      <line x1="380" y1="460" x2="760" y2="480" />
+      <line x1="860" y1="140" x2="760" y2="480" />
+    </g>
+    <g class="net-nodes">
+      <circle cx="180" cy="120" r="4" />
+      <circle cx="520" cy="220" r="5" />
+      <circle cx="860" cy="140" r="4" />
+      <circle cx="380" cy="460" r="4" />
+      <circle cx="760" cy="480" r="4" />
+    </g>
+  </svg>
+
+  <p class="section-title">Competenze</p>
+  <h2 class="section-heading">Tecnologie &amp; ecosistema</h2>
+
+  <div class="skills-grid">
+    @for (group of groups; track group.category) {
+      <article
+        class="skill-panel glass"
+        appReveal
+        [style.grid-column]="'span ' + span(group.category)"
+      >
+        <header class="panel-head">
+          <svg class="panel-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <path [attr.d]="glyph(group.category)" />
+          </svg>
+          <h3>{{ group.category }}</h3>
+        </header>
+        <ul class="chips">
+          @for (item of group.items; track item) {
+            <li class="chip">{{ item }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

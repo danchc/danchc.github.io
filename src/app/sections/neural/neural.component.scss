@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.neural-text {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.neural-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .neural-wrap canvas {
+    height: 240px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

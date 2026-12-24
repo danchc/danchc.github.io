@@ -1,0 +1,176 @@
+.timeline {
+  // Shared axis: every dot and the line are positioned from this single
+  // coordinate, so they cannot drift apart.
+  --timeline-x: calc(0.4375rem + 1px);
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: calc(var(--timeline-x) - 1px); // half the 2px line width
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--accent),
+    var(--cyan),
+    var(--violet)
+  );
+  opacity: 0.55;
+}
+
+.timeline-entry {
+  position: relative;
+  padding-left: 1.75rem;
+  min-width: 0;
+}
+
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: var(--timeline-x);
+  transform: translateX(-50%); // centers the dot (incl. border) on the axis
+  top: 1.25rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.timeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-soft) 55%, transparent);
+  padding: 1.25rem;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  }
+}
+
+.timeline-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.timeline-headline {
+  min-width: 0;
+}
+
+.timeline-role {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.timeline-company {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.timeline-period {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.2rem 0.55rem;
+}
+
+.work-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--cyan) 35%, var(--line));
+  border-radius: 8px;
+  padding: 0.2rem 0.55rem;
+}
+
+.work-badge-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--cyan);
+  flex: none;
+}
+
+.activities {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.85rem;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+
+  li {
+    margin-bottom: 0.3rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.tech-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0;
+}
+
+.tech-tag {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+}
+
+@media (max-width: 600px) {
+  .timeline-entry {
+    padding-left: 1.4rem;
+  }
+
+  .timeline-card {
+    padding: 1rem;
+  }
+
+  .timeline-meta {
+    margin-left: 0;
+  }
+}

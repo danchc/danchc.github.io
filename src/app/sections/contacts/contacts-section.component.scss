@@ -1,0 +1,78 @@
+.contacts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.contacts-section .section-heading {
+  margin-bottom: 0;
+}
+
+.contacts-cards {
+  display: grid;
+  gap: 1.5rem;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+  }
+}
+
+.linkedin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  max-width: 520px;
+  margin-inline: auto;
+  border-radius: 14px;
+  padding: 2rem 1.25rem;
+
+  h3 {
+    font-family: var(--mono);
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
+.contact-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}

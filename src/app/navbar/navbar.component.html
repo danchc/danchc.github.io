@@ -1,0 +1,65 @@
+<nav class="nav-rail" aria-label="Sezioni">
+  <div class="nav-pill">
+    <span class="nav-lens" aria-hidden="true" [style.transform]="'translateY(' + lensIndex * 100 + '%)'"></span>
+    <a
+      *ngFor="let section of sections"
+      class="nav-link"
+      [href]="'#' + section.id"
+      [attr.data-tooltip]="section.label"
+      [attr.aria-label]="section.label"
+      [class.active]="isActive(section.id)"
+      [attr.aria-current]="isActive(section.id) ? 'true' : null"
+      (click)="onNavClick(section)"
+    >
+      <svg
+        class="nav-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path *ngFor="let d of section.iconPaths" [attr.d]="d" />
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<button
+  #hamburgerBtn
+  type="button"
+  class="nav-hamburger"
+  [attr.aria-expanded]="drawerOpen"
+  aria-controls="nav-drawer"
+  aria-label="Apri il menu"
+  (click)="openDrawer()"
+>
+  <span class="nav-hamburger-bar"></span>
+  <span class="nav-hamburger-bar"></span>
+  <span class="nav-hamburger-bar"></span>
+</button>
+
+<div
+  id="nav-drawer"
+  class="nav-drawer"
+  [class.open]="drawerOpen"
+  [attr.aria-hidden]="!drawerOpen"
+  (keydown)="onDrawerKeydown($event)"
+>
+  <button
+    type="button"
+    class="nav-drawer-close"
+    aria-label="Chiudi il menu"
+    (click)="closeDrawer()"
+  >&times;</button>
+  <a
+    *ngFor="let section of sections"
+    class="nav-drawer-link"
+    [href]="'#' + section.id"
+    [class.active]="isActive(section.id)"
+    [attr.aria-current]="isActive(section.id) ? 'true' : null"
+    (click)="closeDrawer()"
+  >{{ section.label }}</a>
+</div>

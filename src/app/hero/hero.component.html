@@ -1,0 +1,95 @@
+<section #heroSection class="hero" aria-label="Presentazione">
+  <svg class="hero-arch" aria-hidden="true" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+    <g class="hero-arch-links">
+      <line x1="200" y1="60" x2="200" y2="140" />
+      <line x1="200" y1="180" x2="120" y2="250" />
+      <line x1="200" y1="180" x2="280" y2="250" />
+      <line x1="120" y1="290" x2="120" y2="370" />
+      <line x1="280" y1="290" x2="280" y2="370" />
+      <line x1="120" y1="410" x2="200" y2="480" />
+      <line x1="280" y1="410" x2="200" y2="480" />
+      <line x1="200" y1="520" x2="200" y2="560" />
+    </g>
+    <g class="hero-arch-nodes">
+      <rect x="150" y="40" width="100" height="24" rx="6" />
+      <rect x="150" y="140" width="100" height="40" rx="6" />
+      <rect x="70" y="250" width="100" height="40" rx="6" />
+      <rect x="230" y="250" width="100" height="40" rx="6" />
+      <rect x="70" y="370" width="100" height="40" rx="6" />
+      <rect x="230" y="370" width="100" height="40" rx="6" />
+      <rect x="150" y="480" width="100" height="40" rx="6" />
+    </g>
+    <g class="hero-arch-labels">
+      <text x="200" y="56">frontend</text>
+      <text x="200" y="164">api gateway</text>
+      <text x="120" y="274">spring boot</text>
+      <text x="280" y="274">rest</text>
+      <text x="120" y="394">sql</text>
+      <text x="280" y="394">docker</text>
+      <text x="200" y="504">kubernetes</text>
+    </g>
+  </svg>
+  <div class="hero-ide">
+    <div class="hero-ide-chrome">
+      <div class="hero-tabs">
+        <span class="hero-tab active">Developer.java</span>
+        <span class="hero-tab">Skill.java</span>
+        <span class="hero-tab">Project.java</span>
+      </div>
+      <button
+        type="button"
+        class="hero-pause"
+        [attr.aria-pressed]="paused"
+        [disabled]="reducedMotion"
+        (click)="togglePause()"
+      >{{ paused ? 'Play' : 'Pause' }}</button>
+    </div>
+    <div class="hero-code" aria-hidden="true">
+      <div class="hero-code-track" #codeTrack>
+        <div class="hero-code-block">
+          <ng-container *ngFor="let line of codeLines; let i = index">
+            <div class="hero-line">
+              <span class="hero-gutter">{{ i + 1 }}</span>
+              <span class="hero-src" [innerHTML]="line"></span>
+            </div>
+          </ng-container>
+        </div>
+        <div class="hero-code-block">
+          <ng-container *ngFor="let line of codeLines; let i = index">
+            <div class="hero-line">
+              <span class="hero-gutter">{{ i + 1 }}</span>
+              <span class="hero-src" [innerHTML]="line"></span>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+    <div class="hero-terminal" aria-hidden="true">
+      <div class="hero-term-line" *ngFor="let line of terminalLines">
+        <span class="hero-term-prompt">danchc@portfolio:~$</span> {{ line }}
+      </div>
+      <div class="hero-term-line">
+        <span class="hero-term-prompt">danchc@portfolio:~$</span> {{ typed }}<span class="hero-term-cursor"></span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-foreground">
+    <img class="hero-photo" src="assets/me.png" alt="Daniel Checchia" width="112" height="112" />
+    <h1 class="hero-name">Daniel Checchia</h1>
+    <p class="hero-role">Full Stack Developer</p>
+ <p class="hero-bio">
+      Ingegnere informatico e Full Stack Developer.
+      Sviluppo applicazioni con Angular e Spring Boot,
+      curando il deployment completo con Kubernetes e ArgoCD.
+      Appassionato di AI e automazione di processi.
+    </p>
+    <p class="hero-education">
+      <svg class="hero-edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 10L12 5 2 10l10 5 10-5z" />
+        <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+      </svg>
+      Laurea Triennale in Ingegneria Informatica - Università degli Studi Roma Tre
+    </p>
+    </div>
+</section>

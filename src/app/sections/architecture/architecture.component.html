@@ -1,0 +1,188 @@
+<section id="architettura" class="section" appReveal [class.static]="motion.reducedMotion">
+  <p class="section-title">Stack &amp; Practices</p>
+  <h2 class="section-heading">Technology &amp; Engineering Overview</h2>
+
+  <div class="arch-diagram glass">
+    <!-- Desktop: technology ecosystem diagram -->
+    <svg class="arch-svg" viewBox="0 0 920 640" focusable="false" role="group"
+      aria-label="Ecosistema tecnologico: cinque aree collegate da flussi di integrazione">
+      <!-- Decorative connections -->
+      <g class="links" aria-hidden="true">
+        <!-- Area integration: frontend <-> backend, backend <-> devops, database <-> frontend -->
+        <path class="flow flow-cyan" d="M286,120 H620"></path>
+        <path class="flow flow-violet" d="M756,206 V266"></path>
+        <path class="flow flow-cyan" d="M117,242 V300"></path>
+        <path class="flow flow-accent" d="M204,364 C320,432 440,432 560,396"></path>
+        <!-- Hub links: integration flows around the center -->
+        <path class="flow flow-accent" d="M414,304 C360,260 320,230 286,190"></path>
+        <path class="flow flow-accent" d="M490,304 C540,260 580,220 620,170"></path>
+        <path class="flow flow-accent" d="M496,344 H560"></path>
+        <path class="flow flow-accent" d="M408,344 H204"></path>
+        <path class="flow flow-accent" d="M452,374 V478"></path>
+      </g>
+
+      <!-- Center hub -->
+      <g class="hub" role="img" aria-label="Full Stack Developer: il centro dell'ecosistema">
+        <circle cx="452" cy="330" r="44"></circle>
+        <text x="452" y="324" text-anchor="middle" dominant-baseline="middle">Full Stack</text>
+        <text x="452" y="342" text-anchor="middle" dominant-baseline="middle">Developer</text>
+      </g>
+
+      <!-- Cluster nodes -->
+      @for (cluster of clusters; track cluster.id) {
+        <g class="cluster tone-{{ cluster.tone }}" [attr.transform]="'translate(' + cluster.x + ',' + cluster.y + ')'">
+          <rect class="cluster-box" [attr.width]="clusterW(cluster)" [attr.height]="clusterH(cluster)" rx="12"></rect>
+          <text class="cluster-title" x="12" y="21">{{ cluster.title }}</text>
+          @for (node of cluster.nodes; track node.label) {
+            <g class="node" tabindex="0" role="img"
+              [attr.aria-label]="node.label + ': ' + node.desc"
+              [attr.transform]="'translate(' + chipX(cluster, $index) + ',' + chipY(cluster, $index) + ')'"
+              (mouseenter)="active = node" (focus)="active = node" (click)="active = node">
+              <rect [attr.width]="chipW(cluster)" height="28" rx="8"></rect>
+              <g class="glyph" transform="translate(8,6)" aria-hidden="true">
+                @switch (node.glyph) {
+                  @case ('angular') {
+                    <path d="M8 1 L14.5 14 H1.5 Z M8 4.5 V14"></path>
+                  }
+                  @case ('typescript') {
+                    <path d="M5 4 L1.5 8 L5 12 M11 4 L14.5 8 L11 12"></path>
+                  }
+                  @case ('ngrx') {
+                    <path d="M8 1.5 L14.5 5 L8 8.5 L1.5 5 Z M1.5 8 L8 11.5 L14.5 8 M1.5 11 L8 14.5 L14.5 11"></path>
+                  }
+                  @case ('react') {
+                    <circle cx="8" cy="8" r="1.6"></circle>
+                    <ellipse cx="8" cy="8" rx="6.5" ry="2.6"></ellipse>
+                    <ellipse cx="8" cy="8" rx="6.5" ry="2.6" transform="rotate(60 8 8)"></ellipse>
+                    <ellipse cx="8" cy="8" rx="6.5" ry="2.6" transform="rotate(120 8 8)"></ellipse>
+                  }
+                  @case ('flutter') {
+                    <rect x="4.5" y="1.5" width="7" height="13" rx="1.5"></rect>
+                    <path d="M7 12.5 h2"></path>
+                  }
+                  @case ('html5') {
+                    <path d="M5 4 L1.5 8 L5 12 M11 4 L14.5 8 L11 12 M9.2 3 L6.8 13"></path>
+                  }
+                  @case ('css') {
+                    <circle cx="8" cy="8" r="6.3"></circle>
+                    <circle cx="5.8" cy="6.5" r="0.9"></circle>
+                    <circle cx="10" cy="6" r="0.9"></circle>
+                    <circle cx="8.5" cy="10.5" r="0.9"></circle>
+                  }
+                  @case ('json') {
+                    <path d="M6.2 1.8 C4.2 1.8 4.6 4.6 4.6 6 C4.6 7.2 3.6 8 2.4 8 C3.6 8 4.6 8.8 4.6 10 C4.6 11.4 4.2 14.2 6.2 14.2 M9.8 1.8 C11.8 1.8 11.4 4.6 11.4 6 C11.4 7.2 12.4 8 13.6 8 C12.4 8 11.4 8.8 11.4 10 C11.4 11.4 11.8 14.2 9.8 14.2"></path>
+                  }
+                  @case ('java') {
+                    <path d="M3 6.5 h8.5 v3.5 a4.25 4.25 0 0 1 -8.5 0 Z M11.5 7.5 h1.5 a2 2 0 0 1 0 4 h-1.6 M5.5 4.5 c0 -1.2 1 -1.2 1 -2.4 M8.5 4.5 c0 -1.2 1 -1.2 1 -2.4"></path>
+                  }
+                  @case ('spring') {
+                    <path d="M13 2.8 C6.5 2.8 3 6.8 3 13 C9.5 13 13 9 13 2.8 Z M4 12 C6 8.5 8.5 6 11.5 4.2"></path>
+                  }
+                  @case ('rest') {
+                    <path d="M2 5.5 h9.5 M8.5 2.5 l3 3 l-3 3 M14 10.5 h-9.5 M7.5 13.5 l-3 -3 l3 -3"></path>
+                  }
+                  @case ('micro') {
+                    <path d="M2 2 h5 v5 h-5 Z M9 2 h5 v5 h-5 Z M2 9 h5 v5 h-5 Z M9 9 h5 v5 h-5 Z"></path>
+                  }
+                  @case ('websocket') {
+                    <path d="M8.8 1.5 L4.5 9 h3.2 L6.6 14.5 L11.5 7 h-3.2 Z"></path>
+                  }
+                  @case ('docker') {
+                    <path d="M2 8 h4 v4 h-4 z M7 8 h4 v4 h-4 z M12 8 h3 v4 h-3 z M7 3.5 h4 v4 h-4 z"></path>
+                  }
+                  @case ('kubernetes') {
+                    <path d="M8 1 L14 4.5 V11.5 L8 15 L2 11.5 V4.5 Z"></path>
+                    <circle cx="8" cy="8" r="2.4"></circle>
+                  }
+                  @case ('gitlab') {
+                    <circle cx="8" cy="8" r="6.3"></circle>
+                    <path d="M6.5 5.2 L11 8 L6.5 10.8 Z"></path>
+                  }
+                  @case ('argo') {
+                    <path d="M4 6 a5 5 0 0 1 8.5 -1 M12.8 2.2 l0.2 3.2 l-3.2 -0.4 M12 10 a5 5 0 0 1 -8.5 1 M3.2 13.8 l-0.2 -3.2 l3.2 0.4"></path>
+                  }
+                  @case ('gitops') {
+                    <circle cx="4.5" cy="3.8" r="1.8"></circle>
+                    <circle cx="4.5" cy="12.2" r="1.8"></circle>
+                    <circle cx="11.5" cy="5.8" r="1.8"></circle>
+                    <path d="M4.5 5.6 v4.8 M11.5 7.6 c0 2.6 -3 3.4 -5.2 4.2"></path>
+                  }
+                  @case ('minio') {
+                    <path d="M3 5 h10 l-1.3 9.2 H4.3 Z M3 5 c0 -1.4 10 -1.4 10 0"></path>
+                  }
+                  @case ('monitoring') {
+                    <path d="M1.5 8.5 h3 l1.8 -4.5 l3 8 l1.8 -3.5 h3.4"></path>
+                  }
+                  @case ('database') {
+                    <path d="M2 4 C2 2.3 5 1 8 1 S14 2.3 14 4 V12 C14 13.7 11 15 8 15 S2 13.7 2 12 Z M2 4 C2 5.7 5 7 8 7 S14 5.7 14 4"></path>
+                  }
+                  @case ('hexagon') {
+                    <path d="M8 1 L14 4.5 V11.5 L8 15 L2 11.5 V4.5 Z"></path>
+                  }
+                  @case ('ddd') {
+                    <path d="M8 1.5 L13.8 4.8 V11.2 L8 14.5 L2.2 11.2 V4.8 Z M2.2 4.8 L8 8 L13.8 4.8 M8 8 V14.5"></path>
+                  }
+                  @case ('git') {
+                    <circle cx="8" cy="8" r="2.4"></circle>
+                    <path d="M1.5 8 h4.1 M10.4 8 h4.1"></path>
+                  }
+                  @case ('agile') {
+                    <path d="M13.5 8 a5.5 5.5 0 1 1 -2 -4.2 M13.8 2.2 v3.6 h-3.6"></path>
+                  }
+                  @case ('doc') {
+                    <path d="M4 1.8 h5.2 L12 4.6 V14.2 H4 Z M9.2 1.8 V4.6 H12 M6 7.5 h4 M6 10.5 h4"></path>
+                  }
+                  @case ('deploy') {
+                    <path d="M8 12.5 V3.5 M4.5 7 L8 3.5 L11.5 7 M3 14 h10"></path>
+                  }
+                  @case ('link') {
+                    <circle cx="4" cy="8" r="2.4"></circle>
+                    <circle cx="12" cy="8" r="2.4"></circle>
+                    <path d="M6.4 8 h3.2"></path>
+                  }
+                }
+              </g>
+              <text x="32" y="14" dominant-baseline="middle">{{ node.label }}</text>
+            </g>
+          }
+        </g>
+      }
+    </svg>
+
+    <!-- Info panel: name + short description of the focused/hovered node -->
+    <div class="arch-info" aria-live="polite">
+      @if (active) {
+        <span class="arch-info-name">{{ active.label }}</span>
+        <span class="arch-info-desc">{{ active.desc }}</span>
+      } @else {
+        <span class="arch-info-desc">Passa il mouse o usa Tab sui nodi per i dettagli di ogni tecnologia</span>
+      }
+    </div>
+
+    <!-- Mobile: clusters stacked vertically -->
+    <div class="arch-mobile">
+      @for (cluster of clusters; track cluster.id) {
+        <div class="arch-m-cluster">
+          <p class="arch-m-title">{{ cluster.title }}</p>
+          <ul class="arch-m-chips">
+            @for (node of cluster.nodes; track node.label) {
+              <li tabindex="0" [title]="node.desc">{{ node.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+
+  <p class="arch-caption">Cinque aree, un ecosistema: le tecnologie si integrano lungo tutto il ciclo di sviluppo</p>
+
+  <p class="visually-hidden">
+    Panoramica dell'ecosistema tecnologico organizzata in cinque aree collegate: Frontend Engineering
+    (Angular, NgRx, React, Flutter, HTML5, CSS, JSON Schema), Backend Engineering (Java, Spring Boot,
+    REST API, Microservizi, WebSocket), DevOps e Infrastructure (Docker, Kubernetes, GitLab CI/CD,
+    ArgoCD, GitOps, MinIO, Logging e Monitoring), Database e Data (database relazionali con
+    progettazione, normalizzazione e ottimizzazione delle query) e Software Engineering Practices
+    (architettura esagonale, DDD, Git, deployment, integrazione tra servizi). Le aree si integrano
+    attorno a un centro Full Stack Developer.
+  </p>
+</section>

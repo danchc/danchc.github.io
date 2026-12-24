@@ -1,27 +1,41 @@
-# DanchcPortfolio
+# Daniel Checchia - Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.0.6.
+Portfolio personale: full stack developer (Angular, Spring Boot, DevOps). Sito statico pubblicato su GitHub Pages dalla cartella `docs/`.
 
-## Development server
+## Stack
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 22 (componenti standalone per le sezioni, NgModule per i componenti legacy)
+- TypeScript 6, SCSS con design token CSS custom properties
+- Zero dipendenze UI esterne: animazioni native (IntersectionObserver, requestAnimationFrame, CSS)
+- Font: stack Inter-first con fallback di sistema (vedi `src/styles.scss`)
 
-## Code scaffolding
+## Struttura
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```
+src/app/
+  core/            portfolio-data.ts (unica fonte dei contenuti), reveal.directive.ts, motion.ts
+  layout           navbar (rail icone + scrollspy), footer (watermark codice)
+  sections/        hero, profile, experience, skills, projects (carosello),
+                   architecture (ecosistema tecnologico), neural (canvas), contacts (solo LinkedIn)
+  aboutme, principal, projects, contacts, sidebar   legacy, non piu in template
+docs/              output build, servito da GitHub Pages
+```
+
+## Sviluppo
+
+```
+npm install
+npm start          # dev server su http://localhost:4200
+```
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+npx ng build       # output in docs/
+```
 
-## Running unit tests
+## Convenzioni
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- Design: dark (#0a0e14), accenti ciano/blu/viola, mono solo per codice.
+- Animazioni: sempre con cleanup, `prefers-reduced-motion` rispettato, nessun autoplay invasivo.
+- Nessun CDN o font esterno: tutto locale.

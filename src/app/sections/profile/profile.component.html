@@ -1,0 +1,103 @@
+<section id="about" class="section">
+  <div class="profile-grid">
+    <div class="profile-text" appReveal>
+      <p class="section-title">01 / Chi sono</p>
+      <h2 class="section-heading">{{ profile.name }} - {{ profile.role }}</h2>
+      <p class="profile-bio">{{ profile.bio }}</p>
+      <p class="profile-bio">{{ profile.approach }}</p>
+
+      <ul class="skill-categories" appReveal>
+        @for (category of skillCategories; track category) {
+          <li><span class="skill-category">{{ category }}</span></li>
+        }
+      </ul>
+    </div>
+
+    <div class="profile-visual" appReveal>
+      <svg
+        #constellationSvg
+        class="constellation"
+        viewBox="0 0 400 400"
+        role="img"
+        aria-label="Costellazione delle competenze di {{ profile.name }}"
+      >
+        <defs>
+          <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
+            <stop offset="55%" stop-color="#2f81f7" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#2f81f7" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="coreGrad" cx="38%" cy="32%" r="75%">
+            <stop offset="0%" stop-color="#131a24" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#0f141c" stop-opacity="0.75" />
+          </radialGradient>
+          <radialGradient id="bubbleGrad" cx="35%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16" />
+            <stop offset="60%" stop-color="#131a24" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#0f141c" stop-opacity="0.45" />
+          </radialGradient>
+        </defs>
+
+        <!-- background particles -->
+        <g class="constellation-particles" aria-hidden="true">
+          <circle class="constellation-particle" cx="42" cy="88" r="1.4" />
+          <circle class="constellation-particle is-violet" cx="356" cy="64" r="1.2" />
+          <circle class="constellation-particle" cx="318" cy="238" r="1.5" />
+          <circle class="constellation-particle is-accent" cx="86" cy="248" r="1.2" />
+          <circle class="constellation-particle" cx="208" cy="368" r="1.4" />
+          <circle class="constellation-particle is-violet" cx="36" cy="330" r="1.1" />
+          <circle class="constellation-particle" cx="252" cy="36" r="1.2" />
+          <circle class="constellation-particle is-accent" cx="140" cy="24" r="1.3" />
+          <circle class="constellation-particle" cx="372" cy="330" r="1.3" />
+          <circle class="constellation-particle is-violet" cx="24" cy="180" r="1.2" />
+          <circle class="constellation-particle" cx="180" cy="120" r="1" />
+          <circle class="constellation-particle is-accent" cx="236" cy="286" r="1.1" />
+        </g>
+
+        <!-- radial halo behind the core -->
+        <circle class="constellation-halo" cx="200" cy="200" r="120" />
+
+        <!-- connections -->
+        <g class="constellation-links">
+          @for (sat of satellites; track sat.label) {
+            <line
+              class="constellation-link"
+              x1="200"
+              y1="200"
+              [attr.x2]="sat.x"
+              [attr.y2]="sat.y"
+            />
+          }
+        </g>
+
+        <!-- pulses travelling along the connections -->
+        <g class="constellation-pulses" aria-hidden="true">
+          @for (sat of satellites; track sat.label) {
+            <circle class="constellation-pulse" cx="200" cy="200" r="2.4" />
+          }
+        </g>
+
+        <!-- core node -->
+        <g class="constellation-core-group">
+          <circle class="constellation-core" cx="200" cy="200" r="64" />
+          <text class="constellation-core-label" x="200" y="197" text-anchor="middle">
+            {{ profile.name }}
+          </text>
+          <text class="constellation-core-sub" x="200" y="215" text-anchor="middle">
+            {{ profile.role }}
+          </text>
+        </g>
+
+        <!-- satellite nodes -->
+        @for (sat of satellites; track sat.label) {
+          <g class="constellation-node">
+            <circle [attr.cx]="sat.x" [attr.cy]="sat.y" r="30" />
+            <text [attr.x]="sat.x" [attr.y]="sat.y + 3.5" text-anchor="middle">
+              {{ sat.label }}
+            </text>
+          </g>
+        }
+      </svg>
+    </div>
+  </div>
+</section>

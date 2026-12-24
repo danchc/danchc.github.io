@@ -1,0 +1,61 @@
+<section id="certificazioni" class="section">
+  <p class="section-title" appReveal>03 / Certificazioni</p>
+  <h2 class="section-heading" appReveal>Competenze certificate</h2>
+
+  <div class="certifications-grid">
+    @for (cert of certifications; track cert.name; let i = $index) {
+      <article class="certification-card glass" appReveal>
+        <div class="cert-header">
+          @if (getIssuerLogo(cert.issuer)) {
+            <img
+              [src]="getIssuerLogo(cert.issuer)"
+              [alt]="cert.issuer"
+              class="cert-logo"
+              loading="lazy"
+            />
+          } @else {
+            <div class="cert-logo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z" />
+                <path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12" />
+              </svg>
+            </div>
+          }
+          <div class="cert-meta">
+            <h3 class="cert-name">{{ cert.name }}</h3>
+            <p class="cert-issuer">{{ cert.issuer }}</p>
+          </div>
+        </div>
+
+        <div class="cert-footer">
+          <time class="cert-date" [attr.datetime]="cert.date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            {{ cert.date }}
+          </time>
+
+          @if (cert.credentialUrl) {
+            <a
+              [href]="cert.credentialUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-link"
+              aria-label="Visualizza credenziale"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              Credenziale
+            </a>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<section id="esperienza" class="section">
+  <p class="section-title" appReveal>02 / Esperienza</p>
+  <h2 class="section-heading" appReveal>Percorso professionale</h2>
+
+  <div class="timeline">
+    @for (entry of entries; track entry.company + entry.period; let i = $index) {
+      <article class="timeline-entry" appReveal>
+        <div class="timeline-card">
+          <header class="timeline-header">
+            <div class="timeline-headline">
+              <h3 class="timeline-role">{{ entry.role }}</h3>
+              <p class="timeline-company">{{ entry.company }}</p>
+            </div>
+            <div class="timeline-meta">
+              <span class="timeline-period">{{ entry.periodShort || entry.period }}</span>
+              @if (isWorkMode(entry.location)) {
+                <span class="work-badge">
+                  <svg class="work-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 11.5 12 4l9 7.5" />
+                    <path d="M5.5 9.8V20h13V9.8" />
+                    <path d="M9.5 20v-5h5v5" />
+                  </svg>
+                  {{ entry.location }}
+                </span>
+              } @else {
+                <span class="work-badge">{{ entry.location }}</span>
+              }
+            </div>
+          </header>
+
+          <ul class="activities">
+            @for (activity of entry.activities; track activity) {
+              <li>{{ activity }}</li>
+            }
+          </ul>
+
+          <ul class="tech-tags">
+            @for (tech of entry.tech; track tech) {
+              <li class="tech-tag">{{ tech }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
+  </div>
+</section>
