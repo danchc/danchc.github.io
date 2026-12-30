@@ -49,7 +49,7 @@ export const PROFILE = {
   role: 'Full Stack Developer',
   headline: 'FULL STACK DEVELOPER | ANGULAR | SPRING BOOT | DEVOPS',
   bio: 'Sono un Ingegnere Informatico e Full Stack Developer con una specializzazione nello sviluppo Frontend e competenze in ambito Backend, DevOps e un forte interesse per le tecnologie AI e l\u2019integrazione di modelli e agenti intelligenti nei processi di sviluppo software. Mi occupo dello sviluppo, della manutenzione e dell\u2019evoluzione di applicazioni enterprise, contribuendo alla progettazione di soluzioni performanti e manutenibili nel tempo.',
-  approach: 'Seguo l\u2019intero ciclo di vita del software, dalla progettazione allo sviluppo fino al deployment e al monitoraggio degli ambienti, con particolare attenzione all\u2019automazione dei processi e all\u2019ottimizzazione delle attivita operative. Affronto le sfide con entusiasmo e determinazione, adattandomi rapidamente a nuovi contesti e tecnologie con un approccio orientato al miglioramento continuo.'
+  approach: 'Seguo l\u2019intero ciclo di vita del software, dalla progettazione allo sviluppo fino al deployment e al monitoraggio degli ambienti, con particolare attenzione all\u2019automazione dei processi e all\u2019ottimizzazione delle attività operative. Affronto le sfide con entusiasmo e determinazione, adattandomi rapidamente a nuovi contesti e tecnologie con un approccio orientato al miglioramento continuo.'
 } as const;
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -67,7 +67,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'AI',
-    items: ['Pi Agent', 'LLM locale', 'vLLM Kubernetes', 'Agentic Development']
+    items: ['Pi Agent', 'LLM locale', 'vLLM + Kubernetes', 'Agentic Development']
   },
   {
     category: 'Sicurezza',
